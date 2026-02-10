@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduForm Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-outlined text-white">school</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">EduForm</h1>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium group" href="#">
+<span class="material-icons-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">description</span>
+<span>Submissions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">assignment</span>
+<span>Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">people_outline</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">analytics</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl p-4 border border-primary/10">
+<p class="text-sm font-semibold text-primary mb-1">Upgrade Plan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Get advanced analytics and more templates.</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-semibold rounded-lg hover:bg-primary/90 transition-colors">Go Premium</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto flex flex-col">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="relative w-96">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-11 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/50 transition-all outline-none" placeholder="Search for documents, students, or users..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Admin Sarah</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Institutional Manager</p>
+</div>
+<img alt="Profile" class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" data-alt="Professional female portrait for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl3u49GS_q1A0YBltWl2LnYwPLvfNFWJEO4ocSZtZbqFY8kcbCkBgwbImnHYqss2ifrIHlcodnBSk6BGMCnGaEnYAh8u60LKWzzIEx3_mzqoWefVPSzcpqz-AjpIi1WYHJ_hn7U-baLMB01gPPazI592jV6SviAB4BrI_hcD_RenX6v2YDqDV8AIHCICKs3MKRhC0tj8oA7doFRiFRJHvR-g8CX1LdFoVjO4x5vZr488JrkljHRTCDOLtVX2ybdLRL6wJyvGyYmME"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8">
+<!-- Welcome Section -->
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Institution Dashboard</h2>
+<p class="text-slate-500 dark:text-slate-400">Monitoring educational submissions for <span class="text-primary font-medium">St. Jude Academic Center</span></p>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Submissions -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-icons-outlined text-primary">description</span>
+</div>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 rounded-full">+12%</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Submissions</h3>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">1,284</p>
+</div>
+<!-- Pending Review -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-100 dark:bg-amber-500/10 rounded-lg">
+<span class="material-icons-outlined text-amber-600">pending_actions</span>
+</div>
+<span class="text-xs font-semibold text-amber-600 bg-amber-50 dark:bg-amber-500/10 px-2 py-1 rounded-full">Action Req.</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Pending Review</h3>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">45</p>
+</div>
+<!-- Approved -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-100 dark:bg-emerald-500/10 rounded-lg">
+<span class="material-icons-outlined text-emerald-600">check_circle_outline</span>
+</div>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 rounded-full">High rate</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Approved</h3>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">1,102</p>
+</div>
+<!-- Rejected -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-rose-100 dark:bg-rose-500/10 rounded-lg">
+<span class="material-icons-outlined text-rose-600">error_outline</span>
+</div>
+<span class="text-xs font-semibold text-slate-500 px-2 py-1 rounded-full">-3%</span>
+</div>
+<h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Rejected</h3>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">137</p>
+</div>
+</div>
+<!-- Main Grid Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Chart Area -->
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Submission Trends</h3>
+<p class="text-sm text-slate-500">Monthly breakdown of student submissions (Jan - June)</p>
+</div>
+<select class="text-sm border-slate-200 dark:border-slate-700 bg-transparent rounded-lg focus:ring-primary">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<!-- Mock Chart Representation -->
+<div class="h-64 flex items-end justify-between gap-4 px-2 mb-4 relative">
+<!-- Horizontal Lines -->
+<div class="absolute inset-x-0 top-0 border-t border-slate-100 dark:border-slate-800"></div>
+<div class="absolute inset-x-0 top-1/3 border-t border-slate-100 dark:border-slate-800"></div>
+<div class="absolute inset-x-0 top-2/3 border-t border-slate-100 dark:border-slate-800"></div>
+<div class="absolute inset-x-0 bottom-0 border-t border-slate-100 dark:border-slate-800"></div>
+<!-- Columns with specific heights representing data -->
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-32 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">Jan</span>
+</div>
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-44 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">Feb</span>
+</div>
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-36 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">Mar</span>
+</div>
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-52 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">Apr</span>
+</div>
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-48 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">May</span>
+</div>
+<div class="flex-1 group relative">
+<div class="bg-primary/20 rounded-t-md h-60 w-full transition-all group-hover:bg-primary/40 relative">
+<div class="bg-primary h-1 w-full absolute top-0"></div>
+</div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-400">Jun</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h3>
+<button class="text-sm font-medium text-primary hover:underline transition-all">View All</button>
+</div>
+<div class="space-y-6 flex-1">
+<!-- Activity 1 -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-icons-outlined text-sm text-slate-600 dark:text-slate-400">person</span>
+</div>
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-300">
+<span class="font-semibold text-slate-900 dark:text-white">John Doe</span> submitted 'Financial Aid Form'
+                                    </p>
+<p class="text-xs text-slate-500 mt-1">2 mins ago</p>
+</div>
+</div>
+<!-- Activity 2 -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-icons-outlined text-sm text-primary">edit</span>
+</div>
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-300">
+<span class="font-semibold text-slate-900 dark:text-white">Admin Sarah</span> updated 'Enrollment Template'
+                                    </p>
+<p class="text-xs text-slate-500 mt-1">15 mins ago</p>
+</div>
+</div>
+<!-- Activity 3 -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center shrink-0">
+<span class="material-icons-outlined text-sm text-emerald-600">verified</span>
+</div>
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-300">
+                                        Document <span class="font-semibold text-slate-900 dark:text-white">#442</span> status changed to <span class="text-emerald-600 font-medium">Approved</span>
+</p>
+<p class="text-xs text-slate-500 mt-1">1 hour ago</p>
+</div>
+</div>
+<!-- Activity 4 -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="material-icons-outlined text-sm text-slate-600 dark:text-slate-400">person</span>
+</div>
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-300">
+<span class="font-semibold text-slate-900 dark:text-white">Liam Wilson</span> requested revision on 'Course Reg'
+                                    </p>
+<p class="text-xs text-slate-500 mt-1">3 hours ago</p>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-icons-outlined text-primary">info</span>
+<p class="text-xs text-slate-600 dark:text-slate-400">There are <span class="font-bold text-slate-900 dark:text-white">45 documents</span> waiting for your final review today.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Submissions Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Submission Details</h3>
+<button class="bg-primary text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2">
+<span class="material-icons-outlined text-sm">filter_list</span>
+                            Filter List
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Student Name</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Document Type</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Submitted</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-xs text-slate-600 dark:text-slate-400">AM</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Alice Moore</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Health Certification</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Jun 14, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">Pending Review</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-primary/70 font-medium text-sm">Review</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-xs text-slate-600 dark:text-slate-400">BJ</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Bob Jenkins</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Tuition Waiver</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Jun 13, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">Approved</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-primary/70 font-medium text-sm">View Details</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-xs text-slate-600 dark:text-slate-400">CR</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Catherine Reed</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Residency Form</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Jun 12, 2024</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400">Rejected</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-primary/70 font-medium text-sm">Re-evaluate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
